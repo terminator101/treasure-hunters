@@ -110,7 +110,7 @@ const MainMenu = () => {
     };
 
     return (
-        <div className="row h-100 no-gutters justify-content-center">
+        <div className="row h-100 gx-0 justify-content-center">
             <div className="col-md-6 col-lg-3">
                 <form onSubmit={ handleSubmit }>
                     <div className="form-group">
@@ -249,7 +249,7 @@ export default MainMenu;
 	render(){
 		this.settings = Object.assign({}, this.defaults, this.props);
 		return(
-            <div className="row h-100 no-gutters justify-content-center">
+            <div className="row h-100 gx-0 justify-content-center">
                 <form onSubmit={ this.handleSubmit }>
                     <div className="form-group">
                         <div className="row">

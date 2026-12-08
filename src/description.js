@@ -100,7 +100,7 @@ const Description = (props) => {
 			</Collapse>
 			<div className="row justify-content-center">
 				<div className="col-lg-8">
-					<div className="row justify-content-end">
+					<div className="row gx-0 justify-content-end">
 						<div className="col-6 col-md-3">
 							<Button className="btn btn-primary" type="button"
 								onClick={ () => setOpen( !open ) }

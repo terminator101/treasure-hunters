@@ -1,11 +1,20 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
+import App from './App';
 
 import './css/style.css';
 import './css/bootstrap.min.css';
-import App from './App';
 
-ReactDOM.render(<App />, document.getElementById('treasure_hunters'));
+const container = document.getElementById('treasure_hunters');
+const root = createRoot(container);
+
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+//ReactDOM.render(<App />, document.getElementById('treasure_hunters'));
 
 //import './css/bootstrap.min.css';
 

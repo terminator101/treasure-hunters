@@ -225,43 +225,43 @@ export default class GameBoard extends React.Component {
 					treasuresForWin={this.settings.treasuresForWin}
 					unitsPerPlayer={this.settings.unitsPerPlayer}
 				/>
-				<div className="row justify-content-center no-gutters">
+				<div className="row justify-content-center gx-0">
 					<div className={ this.settings.gameBoardWidthClass }>
-						{currentPlayer ? <div className={"row no-gutters text-white " + currentPlayer.playerClass + "color"}>
+						{currentPlayer ? <div className={"row gx-0 text-white " + currentPlayer.playerClass + "color"}>
 							<div className="col-12">
 								{ currentPlayer.playerName + " | " + currentPlayer.score }
 							</div>
 						</div> : ""}
-						<div className="row no-gutters">
+						<div className="row gx-0">
 							<div className={ outerWaterTopBottomContainerWithClass }>
-								<div className="row no-gutters">
+								<div className="row gx-0">
 									{/* This is where the boats will go */}
 									{ topWater }
 								</div>
 							</div>
 						</div>
-						<div id={this.props.cardsHolderId} className="row no-gutters">
+						<div id={this.props.cardsHolderId} className="row gx-0">
 							<div className={ outerWaterSideContainerWitdhClass }>
-								<div className="row no-gutters">
+								<div className="row gx-0">
 									{/* This is where the boats will go */}
 									{ leftWater }
 								</div>
 							</div>
 							<div className={ this.settings.cardRowWidthClass }>
-								<div className="row no-gutters">
+								<div className="row gx-0">
 									{ displayCardArray }
 								</div>
 							</div>
 							<div className={ outerWaterSideContainerWitdhClass }>
-								<div className="row no-gutters">
+								<div className="row gx-0">
 									{/* This is where the boats will go */}
 									{ rightWater }
 								</div>
 							</div>
 						</div>
-						<div className="row no-gutters">
+						<div className="row gx-0">
 							<div className={ outerWaterTopBottomContainerWithClass }>
-								<div className="row no-gutters">
+								<div className="row gx-0">
 									{/* This is where the boats will go */}
 									{ bottomWater }
 								</div>
