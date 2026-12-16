@@ -2,6 +2,8 @@ import React, { useState, useContext } from 'react';
 import { DisplayScreenContext } from "./display-screen-context";
 import { SCREENS, DEFAULT_PLAYERS, GAME_SETUPS } from './constants';
 import PlayerInput from './playerInput';
+import Form from 'react-bootstrap/Form';
+import InputGroup from 'react-bootstrap/InputGroup';
 
 const MainMenu = () => {
     
@@ -111,11 +113,27 @@ const MainMenu = () => {
 
     return (
         <div className="row h-100 gx-0 justify-content-center">
-            <div className="col-md-6 col-lg-3">
+            <div className="col-md-6 col-lg-4">
                 <form onSubmit={ handleSubmit }>
-                    <div className="form-group">
-                        <label htmlFor="gamesize">&nbsp; Game Size</label>
-                        <select name="gamesize"
+                    <InputGroup className="mb-3 d-block">
+                        <Form.Label 
+                            htmlFor="gamesize"
+                            >&nbsp; Game Size
+                        </Form.Label>
+                        <Form.Select 
+                            className='w-100'
+                            name="gamesize" 
+                            aria-label='Game Size'
+                            value={ gameSettingsState.gameSize }
+                            onChange={ handleGameSettingsChange }
+                            >
+                            {gameSizes.map(({ label, value }) => (
+                                <option key={ value } value={ value }>
+                                    { label }
+                                </option>
+                            ))}
+                        </Form.Select>
+                        {/* <select name="gamesize"
                             value={ gameSettingsState.gameSize }
                             className="form-control"
                             onChange={ handleGameSettingsChange }>
@@ -124,8 +142,8 @@ const MainMenu = () => {
                                     { label }
                                 </option>
                             ))}
-                        </select>
-                    </div>
+                        </select> */}
+                    </InputGroup>
                     {
                         playerState.map((val, idx) => (
                             <PlayerInput
@@ -145,7 +163,7 @@ const MainMenu = () => {
                         */}
                         </div>
                     : ""}
-                    <div className="form-group">
+                    <div className="d-grid form-group mb-2">
                         <button type="submit" className="btn btn-primary btn-block">Start Game</button>
                     </div>
                 </form>

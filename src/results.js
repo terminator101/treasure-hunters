@@ -110,8 +110,8 @@ export default class Results extends React.Component {
 					<div className="row gx-0 justify-content-center">
 						<div className="col pb-3 text-center">
 							<table className="table table-bordered">
-								<thead className="thead-dark">
-									<tr>
+								<thead>
+									<tr class="table-dark">
 										<th scope="col">Name</th>
 										<th scope="col">Score</th>
 										<th scope="col">Result</th>
