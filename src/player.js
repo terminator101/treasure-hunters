@@ -157,7 +157,7 @@ class PlayerBoat extends React.Component {
 		return(
 			<div className={this.settings.boatClass + "boat"}>
 				{debug ? <div>Player Boat R:{this.settings.row}|C:{this.settings.col}</div> : boatImage}
-				<div className={unitsHolderClass}>{this._displayUnits(this.settings.units)}</div>
+				<div className={"unitsHolder " + unitsHolderClass}>{this._displayUnits(this.settings.units)}</div>
 			</div>
 		);
 	}

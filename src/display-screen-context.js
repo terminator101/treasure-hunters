@@ -1,7 +1,7 @@
-import React from 'react';
+import { createContext } from 'react';
 import { SCREENS, DEFAULT_PLAYERS, GAME_SETUPS } from './constants';
 
-export const DisplayScreenContext = React.createContext({
+export const DisplayScreenContext = createContext({
     displayScreen: SCREENS.mainMenu,
     setDisplayScreen: () => {},
     playersArray: [DEFAULT_PLAYERS[0]],

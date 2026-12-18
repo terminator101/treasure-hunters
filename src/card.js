@@ -66,7 +66,7 @@ export default class Card extends React.Component {
 				{debug ? <div className={cardTypeClass}>{this.settings.cardType}</div> : ""}
 				{(treasures && opened) ? <div className="treasureHolder">{treasures}</div> : ""}
 				{playerBoat ? <div className="boatsHolder">{playerBoat}</div> : ""}
-				{playerUnits ? <div className={unitsHolderClass}>{playerUnits}</div> : ""}
+				{playerUnits ? <div className={"unitsHolder " + unitsHolderClass}>{playerUnits}</div> : ""}
 				{possibleMove ? <div className="possibleMove"></div> : ""}
 			</div>
 		);

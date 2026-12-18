@@ -111,7 +111,7 @@ export default class Results extends React.Component {
 						<div className="col pb-3 text-center">
 							<table className="table table-bordered">
 								<thead>
-									<tr class="table-dark">
+									<tr className="table-dark">
 										<th scope="col">Name</th>
 										<th scope="col">Score</th>
 										<th scope="col">Result</th>

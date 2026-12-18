@@ -220,7 +220,7 @@ export default class GameBoard extends React.Component {
 		let outerWaterSideContainerWitdhClass = "col-" + this.settings.outerWaterSideWidth;
 		let outerWaterTopBottomContainerWithClass = this.settings.cardRowWidthClass + " offset-" + this.defaults.outerWaterSideWidth;
 		return(
-			<div>
+			<div class="container-fluid">
 				<Description 
 					treasuresForWin={this.settings.treasuresForWin}
 					unitsPerPlayer={this.settings.unitsPerPlayer}
