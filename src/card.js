@@ -24,39 +24,39 @@ export default function Card({
 	units =         [],
 	unitsHolders = 	UNIT_HOLDERS,
 	possibleMove =  false,
-	onClick = 		  "",
+	onClick = 		  undefined,
 	playerBoat = 		"",
 	debug = 				false,
 	cardTypeClass = "horizontalVerticalCard"
 }) 
 {
-	possibleMove = possibleMove ? 'possibleMove' : '';
-	playerBoat = playerBoat ? displayPlayerBoat(playerBoat) : '';
-	const playerUnits = units ? displayUnits(units) : '';
+	const thePossibleMove = possibleMove ? 'possibleMove' : null;
+	const thePlayerBoat = playerBoat ? displayPlayerBoat(playerBoat) : null;
+	const playerUnits = units ? displayUnits(units) : null;
 	const cardClasses = cardWidth + " " + cardClass;
-	opened = opened ? opened : '';
-	treasures = treasures ? displayTreasures(imageLocation, treasures) : '';
-	cardTypeClass = "cardInfo " + cardTypeClass;
-	cardImage = displayCardImage(imageClass, imageLocation, cardImage);
+	const cardOpened = opened ? opened : null;
+	const cardTreasures = treasures ? displayTreasures(imageLocation, treasures) : null;
+	const theCardTypeClass = "cardInfo " + cardTypeClass;
+	const theCardImage = displayCardImage(imageClass, imageLocation, cardImage);
 	const cardBack = displayCardBack(imageClass, imageLocation, backImage);
-	const unitsHolderClass = units ? getUnitsHolder(units.length) : "";
+	const unitsHolderClass = units ? getUnitsHolder(units.length) : null;
 
-	function displayPlayerBoat(thePlayerBoat){
+	function displayPlayerBoat(playerBoat){
 		return(
 			<PlayerBoat
-				key = 				{thePlayerBoat.key}
-				id =					{thePlayerBoat.id}
-				row = 				{thePlayerBoat.row}
-				col =  				{thePlayerBoat.col}
-				location =		{thePlayerBoat.location}
-				objectType =  {thePlayerBoat.objectType}
-				movementType ={thePlayerBoat.movementType}
-				units = 			{thePlayerBoat.units}
-				playerId = 		{thePlayerBoat.playerId}
-				playerName = 	{thePlayerBoat.playerName}
-				possibleMove ={thePlayerBoat.possibleMove}
-				boatClass =		{thePlayerBoat.boatClass}
-				boatImage = 	{thePlayerBoat.boatImage}
+				key = 				{playerBoat.key}
+				id =					{playerBoat.id}
+				row = 				{playerBoat.row}
+				col =  				{playerBoat.col}
+				location =		{playerBoat.location}
+				objectType =  {playerBoat.objectType}
+				movementType ={playerBoat.movementType}
+				units = 			{playerBoat.units}
+				playerId = 		{playerBoat.playerId}
+				playerName = 	{playerBoat.playerName}
+				possibleMove ={playerBoat.possibleMove}
+				boatClass =		{playerBoat.boatClass}
+				boatImage = 	{playerBoat.boatImage}
 			/>
 		)
 	}
@@ -79,7 +79,7 @@ export default function Card({
 	}
 
 	function displayTreasures(imageLocation, treasures){
-		if (treasures[treasures.length - 1] !== undefined) {
+		if (treasures.length > 0) {
 			return(
 				<img className="img-fluid mx-auto d-block" src={imageLocation + "/treasure.png"} alt="treasure" />
 			);
@@ -121,14 +121,14 @@ export default function Card({
 	}
 
 	return(
-		<div className={cardClasses} onClick={disabled ? null : onClick}>
-			{opened ? cardImage : cardBack}
+		<div className={cardClasses} onClick={onClick}>
+			{cardOpened ? theCardImage : cardBack}
 			{debug ? <div className="cardInfo">{cardType} {row} - {col}</div> : ""}
-			{debug ? <div className={cardTypeClass}>{cardType}</div> : ""}
-			{(treasures && opened) ? <div className="treasureHolder">{treasures}</div> : ""}
-			{playerBoat ? <div className="boatsHolder">{playerBoat}</div> : ""}
+			{debug ? <div className={theCardTypeClass}>{cardType}</div> : ""}
+			{(cardTreasures && cardOpened) ? <div className="treasureHolder">{cardTreasures}</div> : ""}
+			{thePlayerBoat ? <div className="boatsHolder">{thePlayerBoat}</div> : ""}
 			{playerUnits ? <div className={"unitsHolder " + unitsHolderClass}>{playerUnits}</div> : ""}
-			{possibleMove ? <div className="possibleMove"></div> : ""}
+			{thePossibleMove ? <div className="possibleMove"></div> : ""}
 		</div>
 	)
 }
