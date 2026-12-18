@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { PlayerBoat, PlayerUnit } from './player';
 
 import { CARD_IMAGE_LOCATION, 
@@ -9,8 +7,134 @@ import { CARD_IMAGE_LOCATION,
 		CARD_IMAGE_CLASS,
 		UNIT_HOLDERS } from './constants';
 
+export default function Card({
+	id = 						0,
+	row =  					0,
+	col = 					0,
+	opened = 				false,
+	disabled = 			true,
+	treasures = 		[],
+	cardType = 			"none",
+	imageLocation = CARD_IMAGE_LOCATION,
+	cardImage = 		"",
+	backImage = 		IMAGE_PLACEHOLDER,
+	cardWidth =			CARD_WIDTH,
+	cardClass = 		CARD_CLASS,
+	imageClass =    CARD_IMAGE_CLASS,
+	units =         [],
+	unitsHolders = 	UNIT_HOLDERS,
+	possibleMove =  false,
+	onClick = 		  "",
+	playerBoat = 		"",
+	debug = 				false,
+	cardTypeClass = "horizontalVerticalCard"
+}) 
+{
+	possibleMove = possibleMove ? 'possibleMove' : '';
+	playerBoat = playerBoat ? displayPlayerBoat(playerBoat) : '';
+	const playerUnits = units ? displayUnits(units) : '';
+	const cardClasses = cardWidth + " " + cardClass;
+	opened = opened ? opened : '';
+	treasures = treasures ? displayTreasures(imageLocation, treasures) : '';
+	cardTypeClass = "cardInfo " + cardTypeClass;
+	cardImage = displayCardImage(imageClass, imageLocation, cardImage);
+	const cardBack = displayCardBack(imageClass, imageLocation, backImage);
+	const unitsHolderClass = units ? getUnitsHolder(units.length) : "";
+
+	function displayPlayerBoat(thePlayerBoat){
+		return(
+			<PlayerBoat
+				key = 				{thePlayerBoat.key}
+				id =					{thePlayerBoat.id}
+				row = 				{thePlayerBoat.row}
+				col =  				{thePlayerBoat.col}
+				location =		{thePlayerBoat.location}
+				objectType =  {thePlayerBoat.objectType}
+				movementType ={thePlayerBoat.movementType}
+				units = 			{thePlayerBoat.units}
+				playerId = 		{thePlayerBoat.playerId}
+				playerName = 	{thePlayerBoat.playerName}
+				possibleMove ={thePlayerBoat.possibleMove}
+				boatClass =		{thePlayerBoat.boatClass}
+				boatImage = 	{thePlayerBoat.boatImage}
+			/>
+		)
+	}
+
+	function displayUnits(theUnits){
+		return theUnits.map((unit) => {
+			return(
+				<PlayerUnit
+					key = 			{unit.key}
+					id =  			{unit.id}
+					row =				{unit.row}
+					col =  			{unit.col}
+					location =  {unit.location}
+					playerId = 	{unit.playerId}
+					playerName ={unit.playerName}
+					unitClass =	{unit.unitClass}
+				/>
+			)
+		});
+	}
+
+	function displayTreasures(imageLocation, treasures){
+		if (treasures[treasures.length - 1] !== undefined) {
+			return(
+				<img className="img-fluid mx-auto d-block" src={imageLocation + "/treasure.png"} alt="treasure" />
+			);
+		}
+	}
+
+	function displayCardImage(imageClass, imageLocation, cardImage){
+		return(
+			<img className={imageClass} src={imageLocation + "/" + cardImage} alt="card" />
+		)
+	}
+
+	function displayCardBack(imageClass, imageLocation, backImage){
+		return(
+			<img className={imageClass} src={imageLocation + "/" + backImage} alt="ocean" />
+		)
+	}
+
+	function getUnitsHolder(number){
+		let holderClass = "";
+		switch(number) {
+			case 1:
+				holderClass = unitsHolders.oneUnit
+			break;
+			case 2:
+				holderClass = unitsHolders.twoUnits
+			break;
+			case 3:
+				holderClass = unitsHolders.threeUnits
+			break;
+			case 4:
+				holderClass = unitsHolders.fourUnits
+			break;
+			default:
+				holderClass = unitsHolders.oneUnit
+			break;
+		}
+		return holderClass;
+	}
+
+	return(
+		<div className={cardClasses} onClick={disabled ? null : onClick}>
+			{opened ? cardImage : cardBack}
+			{debug ? <div className="cardInfo">{cardType} {row} - {col}</div> : ""}
+			{debug ? <div className={cardTypeClass}>{cardType}</div> : ""}
+			{(treasures && opened) ? <div className="treasureHolder">{treasures}</div> : ""}
+			{playerBoat ? <div className="boatsHolder">{playerBoat}</div> : ""}
+			{playerUnits ? <div className={"unitsHolder " + unitsHolderClass}>{playerUnits}</div> : ""}
+			{possibleMove ? <div className="possibleMove"></div> : ""}
+		</div>
+	)
+}
+
 ///The Card
-export default class Card extends React.Component {
+/* export default class Card extends React.Component {
 	
 	constructor(props) {
 		super(props);
@@ -85,21 +209,7 @@ export default class Card extends React.Component {
 				<img className="img-fluid mx-auto d-block" src={this.defaults.imageLocation + "/treasure.png"} alt="treasure" />
 			);
 		}
-		/* Hidden for now so that only one treasure shows up at a time
-		{treasures[treasures.length - 1].name}
-
-		return treasures.map((treasure) => {
-			return(
-				<Treasure
-					key = 		{treasure.key}
-					id =		{treasure.id}
-					row =		{treasure.row}
-					col = 		{treasure.col}
-					name = 		{treasure.name}
-					retrievedBy = {treasure.retrievedBy}
-				/>
-			)
-		}); */
+		
 	}
 
 	_displayCardImage(settings){
@@ -107,6 +217,7 @@ export default class Card extends React.Component {
 			<img className={settings.imageClass} src={settings.imageLocation + "/" + settings.cardImage} alt="card" />
 		)
 	}
+
 	_displayCardBack(settings){
 		return(
 			<img className={settings.imageClass} src={settings.imageLocation + "/" + settings.backImage} alt="ocean" />
@@ -190,7 +301,8 @@ export default class Card extends React.Component {
 		return this.settings.playerId;
 	}
 
-}
+} */
+
 /* Reserved for future so that different treasures can be added
 class Treasure extends React.Component {
 
@@ -214,3 +326,19 @@ class Treasure extends React.Component {
 		);
 	}
 } */
+
+	/* Hidden for now so that only one treasure shows up at a time
+		{treasures[treasures.length - 1].name}
+
+		return treasures.map((treasure) => {
+			return(
+				<Treasure
+					key = 		{treasure.key}
+					id =		{treasure.id}
+					row =		{treasure.row}
+					col = 		{treasure.col}
+					name = 		{treasure.name}
+					retrievedBy = {treasure.retrievedBy}
+				/>
+			)
+		}); */
